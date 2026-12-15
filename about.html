@@ -3,136 +3,762 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Street Code</title>
+    <title>About - Blank Verse</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* --- Editorial About Page matching reference screenshot --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #111; background: #fff; }
+
+        /* Top Black Utility Bar */
+        .top-black-bar {
+            background: #0a0a0a;
+            color: #fff;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+        }
+        .top-black-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 16px;
+            opacity: 0.85;
+        }
+        .top-black-bar a:hover { opacity: 1; }
+
+        /* Main Centered Header */
+        header {
+            background: #eaeaea;
+            border-bottom: 1px solid #dcdcdc;
+            box-shadow: none;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+        nav {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            list-style: none;
+        }
+        .nav-left a, .nav-right a {
+            color: #111;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .nav-left a:hover, .nav-right a:hover { opacity: 0.55; }
+        .nav-right {
+            justify-content: flex-end;
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            font-weight: 800;
+            color: #111;
+            text-align: center;
+        }
+        .cart-badge {
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .cart-badge span {
+            background: #111;
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            margin-left: 3px;
+        }
+
+        /* HERO: Giant Gazu/Blank Verse Typography + Overlapping Model */
+        .gazu-hero {
+            background: #eaeaea;
+            position: relative;
+            padding: 55px 20px 70px;
+            overflow: hidden;
+            min-height: 540px;
+        }
+        .gazu-hero-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 430px;
+        }
+        .hero-tagline {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.9;
+            text-transform: uppercase;
+            color: #111;
+        }
+        .hero-tagline span {
+            display: block;
+            width: 34px;
+            height: 2px;
+            background: #111;
+            margin-top: 6px;
+        }
+
+        .hero-giant-brand {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(4.5rem, 16vw, 11.5rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #0d0d0d;
+            white-space: nowrap;
+            line-height: 1;
+            z-index: 1;
+            text-transform: uppercase;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero-model-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero-model-wrap img {
+            width: 100%;
+            max-height: 440px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .hero-bottom-left {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-black {
+            display: inline-block;
+            background: #0d0d0d;
+            color: #fff;
+            padding: 12px 26px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+        .btn-black:hover { background: #333; }
+        .link-underline {
+            color: #111;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1.5px solid #111;
+            padding-bottom: 3px;
+        }
+
+        .hero-bottom-right {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            z-index: 6;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.8;
+            text-transform: uppercase;
+            color: #111;
+            text-align: left;
+        }
+        .hero-bottom-right span {
+            display: block;
+            width: 32px;
+            height: 2px;
+            background: #111;
+            margin-top: 6px;
+        }
+
+        /* BLACK CATEGORY STRIP (MEN / WOMEN / KIDS style -> Who We Are / Blueprint / Vision) */
+        .category-strip {
+            background: #0d0d0d;
+            color: #fff;
+            padding: 34px 20px;
+        }
+        .category-strip-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+        }
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .strip-item img {
+            width: 96px;
+            height: 120px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            flex-shrink: 0;
+        }
+        .strip-text h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .strip-text p {
+            font-size: 0.8rem;
+            color: #bdbdbd;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .strip-text a {
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid #fff;
+            padding-bottom: 2px;
+        }
+
+        /* NEW SEASON / NEW VIBES EDITORIAL SECTION */
+        .editorial-banner {
+            background: #dcdcdc;
+            padding: 50px 20px;
+        }
+        .editorial-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            align-items: center;
+            gap: 30px;
+        }
+        .editorial-text {
+            padding-left: 10px;
+        }
+        .editorial-text .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            color: #111;
+        }
+        .editorial-text h2 {
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.02;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #0d0d0d;
+            margin-bottom: 18px;
+        }
+        .editorial-text p {
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.6;
+            max-width: 280px;
+            margin-bottom: 26px;
+        }
+        .editorial-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            display: block;
+        }
+
+        /* 4-COLUMN TRUST BAR (FAST DELIVERY / EASY RETURNS / QUALITY ASSURED / SECURE PAYMENT) */
+        .trust-bar {
+            background: #f2f2f2;
+            padding: 34px 20px;
+            border-top: 1px solid #e2e2e2;
+            border-bottom: 1px solid #e2e2e2;
+        }
+        .trust-bar-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .trust-col {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .trust-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+        .trust-col h4 {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .trust-col p {
+            font-size: 0.72rem;
+            color: #555;
+        }
+
+        /* BEST OF BLANK VERSE (4-COLUMN PRODUCT GRID WITH HEART ICONS) */
+        .best-of-section {
+            background: #fff;
+            padding: 55px 20px 70px;
+        }
+        .best-of-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+        .best-of-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+        }
+        .best-of-header h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .view-all-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #111;
+            text-decoration: none;
+            border-bottom: 1.5px solid #111;
+            padding-bottom: 2px;
+        }
+        .best-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .best-card {
+            position: relative;
+            background: #dedede;
+            overflow: hidden;
+        }
+        .best-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            display: block;
+            transition: transform 0.35s;
+        }
+        .best-card:hover img { transform: scale(1.04); }
+        .best-heart {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.85);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #111;
+        }
+        .best-meta {
+            padding-top: 12px;
+        }
+        .best-meta h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .best-meta p {
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* Brand Story & Values kept cleanly integrated below */
+        .story-strip {
+            background: #eaeaea;
+            padding: 55px 20px;
+            text-align: center;
+        }
+        .story-strip-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .story-strip h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .story-strip p {
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0d0d;
+            color: #aaa;
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 0;
+        }
+        footer p { margin-bottom: 8px; font-size: 0.82rem; }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 12px;
+        }
+        .social-links a { color: #ccc; text-decoration: none; font-size: 0.82rem; }
+        .social-links a:hover { color: #fff; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #111;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .toast.show { opacity: 1; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            nav {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                text-align: center;
+            }
+            .nav-left, .nav-right {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .gazu-hero-inner { min-height: 380px; }
+            .hero-giant-brand { font-size: 4.5rem; }
+            .hero-model-wrap img { max-height: 320px; }
+            .hero-bottom-left, .hero-bottom-right {
+                position: static;
+                justify-content: center;
+                margin-top: 16px;
+                text-align: center;
+            }
+            .hero-bottom-right span { margin: 6px auto 0; }
+            .gazu-hero { padding-bottom: 35px; }
+            .category-strip-inner,
+            .editorial-inner,
+            .trust-bar-inner,
+            .best-grid {
+                grid-template-columns: 1fr;
+            }
+            .best-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .best-grid { grid-template-columns: 1fr; }
+            .top-black-bar {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation Header -->
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Top Black Utility Bar -->
+    <div class="top-black-bar">
+        <span>FREE DELIVERY ON ORDERS ABOVE $99</span>
+        <div>
+            <a href="#">DOWNLOAD APP</a>
+            <a href="#">TRACK ORDER</a>
+            <a href="contact.html">HELP</a>
+        </div>
+    </div>
+
+    <!-- Main Editorial Nav -->
     <header>
         <nav>
-            <h1>Street Code</h1>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#features">Features</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+            <ul class="nav-left">
+                <li><a href="index.html#deals">MEN</a></li>
+                <li><a href="index.html#deals">WOMEN</a></li>
+                <li><a href="index.html#featured">KIDS</a></li>
+                <li><a href="features.html">BEAUTY</a></li>
+            </ul>
+
+            <h1>BLANK VERSE</h1>
+
+            <ul class="nav-right">
+                <li><a href="features.html">🔍 SEARCH</a></li>
+                <li><a href="contact.html">👤 LOGIN</a></li>
+                <li><a href="#best-of">♡ WISHLIST</a></li>
+                <li class="cart-badge"><a href="index.html#deals">🛍️ CART (<span id="cart-count">0</span>)</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- About Hero Section -->
-    <section class="about-hero">
-        <div class="about-hero-content">
-            <h2>About Street Code</h2>
-            <p>Discover the movement behind the brand</p>
+    <!-- HERO: Giant BLANK VERSE Typography + Model -->
+    <section class="gazu-hero">
+        <div class="gazu-hero-inner">
+            <div class="hero-tagline">
+                FASHION<br>
+                THAT MOVES<br>
+                WITH YOU.
+                <span></span>
+            </div>
+
+            <div class="hero-giant-brand">BLANK VERSE</div>
+
+            <div class="hero-model-wrap">
+                <img src="STREET .jpeg" alt="Blank Verse Editorial Model">
+            </div>
+
+            <div class="hero-bottom-left">
+                <a href="features.html" class="btn-black">SHOP NOW</a>
+                <a href="index.html#deals" class="link-underline">EXPLORE NEW IN</a>
+            </div>
+
+            <div class="hero-bottom-right">
+                NEW<br>
+                COLLECTION<br>
+                2026
+                <span></span>
+            </div>
         </div>
     </section>
 
-    <!-- About Content Section -->
-    <section id="about-content">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h3>Who We Are</h3>
-                    <p>Street Code isn't just a Brand; it's a power move for the youth who lead. We bridge the gap between high-level official outlooks and raw urban vibes, ensuring that when you step out, you aren't chasing the street—the street is chasing you.</p>
-                </div>
-                <div class="about-image">
-                    <img src="Street code.jpeg" alt="Street Code" class="responsive-img">
-                </div>
-            </div>
-
-            <div class="about-grid reverse">
-                <div class="about-image">
-                    <img src="Light up the street.jpeg" alt="Light Up The Street" class="responsive-img">
-                </div>
-                <div class="about-text">
-                    <h3>The Blueprint</h3>
-                    <ul class="blueprint-list">
-                        <li><strong>Know the Code:</strong> True confidence comes from mastery of your environment and your style.</li>
-                        <li><strong>The Look:</strong> Sharp, blue-black tailoring designed for those who command respect in any room.</li>
-                        <li><strong>The Vibe:</strong> An aesthetic that screams "authority" while keeping the energy of the youth alive.</li>
-                    </ul>
+    <!-- BLACK 3-COLUMN STRIP (Who We Are / The Blueprint / Our Mission) -->
+    <section class="category-strip">
+        <div class="category-strip-inner">
+            <div class="strip-item">
+                <img src="caleb 1.jpeg" alt="Who We Are">
+                <div class="strip-text">
+                    <h3>WHO WE ARE</h3>
+                    <p>Elevated everyday essentials. Blank Verse is a power move for the youth who lead.</p>
+                    <a href="features.html">EXPLORE →</a>
                 </div>
             </div>
 
-            <div class="about-grid">
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>"Stop chasing the pavement. Wear the Code and let the world follow your lead."</p>
-                    <p>We're dedicated to creating exceptional experiences that help individuals succeed in their own unique way. Street Code is about authenticity, confidence, and making a statement that resonates.</p>
-                </div>
-                <div class="about-image">
-                    <img src="Mask .jpeg" alt="Street Code Mask" class="responsive-img">
+            <div class="strip-item">
+                <img src="caleb 2.jpeg" alt="The Blueprint">
+                <div class="strip-text">
+                    <h3>THE BLUEPRINT</h3>
+                    <p>Effortless style for every room. Sharp, blue-black tailoring built for authority.</p>
+                    <a href="features.html">THE LOOK →</a>
                 </div>
             </div>
 
-            <div class="brand-story">
-                <h2>The Street Code Brand Story</h2>
-                <p>Street Code emerged from the streets with a vision - to create a movement that celebrates the youth who dare to be different. We understand the hustle, the grind, and the unwavering determination it takes to make it in this world. Our brand is more than clothing; it's a lifestyle, a mindset, and a community.</p>
-                
-                <p>Every piece in the Street Code collection tells a story of resilience, style, and authority. We believe that your appearance is a reflection of your confidence and your message to the world. Whether you're walking into a boardroom or the streets, Street Code ensures you do it with intention and impact.</p>
-
-                <p>Our commitment is to provide the youth with premium quality, authentic style, and a sense of belonging. We merge high-fashion sensibilities with street credibility, creating a unique aesthetic that speaks to today's generation. Street Code is for the dreamers, the believers, and those ready to take control of their narrative.</p>
-            </div>
-
-            <div class="caleb-showcase">
-                <h2>Meet the Vision</h2>
-                <div class="caleb-grid">
-                    <div class="caleb-card">
-                        <img src="caleb 1.jpeg" alt="Caleb - Street Code Vision 1" class="responsive-img">
-                        <h4>The Essence</h4>
-                        <p>Capturing the raw energy and authentic style that defines Street Code.</p>
-                    </div>
-                    <div class="caleb-card">
-                        <img src="caleb 2.jpeg" alt="Caleb - Street Code Vision 2" class="responsive-img">
-                        <h4>The Authority</h4>
-                        <p>Embodying the confidence and power that comes with wearing the code.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="values-section">
-                <h3>Our Core Values</h3>
-                <div class="values-grid">
-                    <div class="value-card">
-                        <h4>Authenticity</h4>
-                        <p>Real style comes from being true to yourself and your vision.</p>
-                    </div>
-                    <div class="value-card">
-                        <h4>Excellence</h4>
-                        <p>We maintain the highest standards in everything we do.</p>
-                    </div>
-                    <div class="value-card">
-                        <h4>Community</h4>
-                        <p>We build a community of like-minded individuals who inspire each other.</p>
-                    </div>
-                    <div class="value-card">
-                        <h4>Innovation</h4>
-                        <p>Constantly evolving to meet the needs of our modern audience.</p>
-                    </div>
+            <div class="strip-item">
+                <img src="Mask .jpeg" alt="The Vibe">
+                <div class="strip-text">
+                    <h3>THE VIBE</h3>
+                    <p>Comfort meets raw urban energy. Authenticity, confidence, and a statement that resonates.</p>
+                    <a href="index.html#deals">THE CODE →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h3>Ready to Join the Movement?</h3>
-            <p>Experience the Street Code lifestyle today</p>
-            <a href="index.html#contact" class="btn">Get In Touch</a>
+    <!-- NEW SEASON / NEW VIBES EDITORIAL BANNER -->
+    <section class="editorial-banner">
+        <div class="editorial-inner">
+            <div class="editorial-text">
+                <div class="eyebrow">NEW SEASON</div>
+                <h2>NEW<br>VIBES</h2>
+                <p>Discover everything new and now. Stop chasing the pavement — wear the Verse and let the world follow your lead.</p>
+                <a href="features.html" class="btn-black">EXPLORE COLLECTION</a>
+            </div>
+            <div class="editorial-image">
+                <img src="Street code.jpeg" alt="Blank Verse New Vibes">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-COLUMN TRUST BAR -->
+    <section class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-col">
+                <span class="trust-icon">🚚</span>
+                <div>
+                    <h4>FAST DELIVERY</h4>
+                    <p>Quick &amp; safe delivery</p>
+                </div>
+            </div>
+            <div class="trust-col">
+                <span class="trust-icon">📦</span>
+                <div>
+                    <h4>EASY RETURNS</h4>
+                    <p>Within 15 days</p>
+                </div>
+            </div>
+            <div class="trust-col">
+                <span class="trust-icon">🛡️</span>
+                <div>
+                    <h4>QUALITY ASSURED</h4>
+                    <p>Best fashion, best quality</p>
+                </div>
+            </div>
+            <div class="trust-col">
+                <span class="trust-icon">🔒</span>
+                <div>
+                    <h4>SECURE PAYMENT</h4>
+                    <p>100% secure checkout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEST OF BLANK VERSE 4-COLUMN GRID -->
+    <section id="best-of" class="best-of-section">
+        <div class="best-of-inner">
+            <div class="best-of-header">
+                <h2>BEST OF BLANK VERSE</h2>
+                <a href="index.html#deals" class="view-all-link">VIEW ALL</a>
+            </div>
+
+            <div class="best-grid">
+                <div class="best-card">
+                    <img src="Street code.jpeg" alt="Essential Street Code">
+                    <button class="best-heart" type="button">♡</button>
+                    <div class="best-meta">
+                        <h4>Essential Street Code</h4>
+                        <p>$59.99</p>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <img src="Light up the street.jpeg" alt="Light Up The Street">
+                    <button class="best-heart" type="button">♡</button>
+                    <div class="best-meta">
+                        <h4>Light Up The Street</h4>
+                        <p>$64.99</p>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <img src="Still Alive.jpeg" alt="Still Alive">
+                    <button class="best-heart" type="button">♡</button>
+                    <div class="best-meta">
+                        <h4>Still Alive</h4>
+                        <p>$54.99</p>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <img src="caleb 1.jpeg" alt="Caleb Vision">
+                    <button class="best-heart" type="button">♡</button>
+                    <div class="best-meta">
+                        <h4>The Vision</h4>
+                        <p>$69.99</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND STORY / CORE VALUES STRIP -->
+    <section class="story-strip">
+        <div class="story-strip-inner">
+            <h2>THE BLANK VERSE BRAND STORY</h2>
+            <p>Blank Verse emerged from the streets with a vision — to create a movement that celebrates the youth who dare to be different. We understand the hustle, the grind, and the unwavering determination it takes to make it in this world. Our brand is more than clothing; it's a lifestyle, a mindset, and a community.</p>
+            <p>Every piece tells a story of resilience, style, and authority. Whether you're walking into a boardroom or the streets, Blank Verse ensures you do it with intention and impact.</p>
+            <div style="margin-top: 24px;">
+                <a href="contact.html" class="btn-black">GET IN TOUCH</a>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Street Code. All rights reserved.</p>
-        <p>Wear the Code. Lead the Way.</p>
+        <p>&copy; 2026 Blank Verse. All rights reserved.</p>
+        <p>Wear the Verse. Lead the Way.</p>
         <div class="social-links">
             <a href="#">Instagram</a>
             <a href="#">Twitter</a>
             <a href="#">Facebook</a>
         </div>
     </footer>
+
+    <script>
+        const toast = document.getElementById('toast');
+        let timer;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(timer);
+            timer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        let count = 0;
+        const countEl = document.getElementById('cart-count');
+        document.querySelectorAll('.best-heart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.textContent = btn.textContent.trim() === '♡' ? '♥' : '♡';
+                if (btn.textContent === '♥') {
+                    count++;
+                    countEl.textContent = count;
+                    showToast('Saved to wishlist!');
+                } else {
+                    showToast('Removed from wishlist');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
