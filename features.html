@@ -3,196 +3,446 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Features - Street Code</title>
+    <title>Features - Blank Verse</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #111; background: #fff; }
+
+        .announcement-bar {
+            background: #f4f4f4; text-align: center; font-size: 0.78rem;
+            color: #333; padding: 8px 15px; border-bottom: 1px solid #eaeaea;
+        }
+
+        header {
+            background: #fff; border-bottom: 1px solid #eee;
+            position: sticky; top: 0; z-index: 200; box-shadow: none;
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto; padding: 16px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav h1 { font-size: 1.45rem; letter-spacing: 3px; color: #111; font-weight: 800; }
+        nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+        nav a { color: #222; text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; font-weight: 600; }
+        nav a:hover { opacity: 0.6; }
+
+        .nav-icons { display: flex; align-items: center; gap: 18px; font-size: 1rem; }
+        .cart-badge { position: relative; cursor: pointer; font-weight: 700; }
+        .cart-badge span {
+            background: #111; color: #fff; font-size: 0.65rem;
+            padding: 2px 6px; border-radius: 50%; margin-left: 2px;
+        }
+
+        .product-page { max-width: 1200px; margin: 0 auto; padding: 35px 20px 60px; }
+
+        .product-top {
+            display: grid;
+            grid-template-columns: 90px 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .thumb-column { display: flex; flex-direction: column; gap: 14px; }
+        .thumb-box {
+            width: 90px; height: 110px; border-radius: 8px; overflow: hidden;
+            border: 2px solid transparent; cursor: pointer; background: #f2f2f2;
+            transition: border-color 0.2s, transform 0.25s;
+        }
+        .thumb-box:hover { transform: scale(1.05); }
+        .thumb-box.active { border-color: #111; }
+        .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .thumb-arrow {
+            width: 90px; height: 42px; border-radius: 30px; border: 1px solid #e0e0e0;
+            background: #fff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1rem; color: #111;
+        }
+
+        .main-image-wrap {
+            position: relative; background: #f2f2f2; border-radius: 12px;
+            overflow: hidden; height: 560px;
+        }
+        .main-image-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+        .main-image-wrap:hover img { transform: scale(1.04); }
+        .zoom-btn {
+            position: absolute; bottom: 18px; right: 18px; width: 42px; height: 42px;
+            border-radius: 50%; border: none; background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12); cursor: pointer; font-size: 1rem;
+        }
+
+        .product-info .badge-new {
+            display: inline-block; background: #f2f2f2; color: #333;
+            font-size: 0.72rem; font-weight: 600; padding: 5px 12px;
+            border-radius: 20px; margin-bottom: 14px;
+        }
+        .product-info h2 {
+            font-size: 2rem; line-height: 1.15; font-weight: 800;
+            color: #111; margin-bottom: 12px; text-align: left;
+        }
+        .rating-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #555; margin-bottom: 18px; }
+        .stars { color: #111; letter-spacing: 2px; }
+
+        .price-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .price-current { font-size: 1.7rem; font-weight: 800; color: #111; }
+        .price-old { font-size: 1rem; color: #888; text-decoration: line-through; }
+        .discount-pill {
+            background: #111; color: #fff; font-size: 0.7rem;
+            font-weight: 700; padding: 4px 9px; border-radius: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.92rem; color: #555; line-height: 1.65;
+            margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid #eaeaea;
+        }
+
+        .option-label { font-size: 0.82rem; font-weight: 700; color: #222; margin-bottom: 10px; }
+        .color-swatches { display: flex; gap: 12px; margin-bottom: 20px; }
+        .swatch {
+            width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+            border: 2px solid transparent; padding: 2px; background-clip: content-box;
+        }
+        .swatch.active { border-color: #111; }
+        .swatch.charcoal { background-color: #3b3d40; }
+        .swatch.grey { background-color: #9ea3a8; }
+        .swatch.beige { background-color: #dfd5c6; }
+        .swatch.black { background-color: #111; }
+
+        .size-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .size-guide { font-size: 0.78rem; color: #555; text-decoration: underline; cursor: pointer; }
+        .size-buttons { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .size-btn {
+            min-width: 56px; padding: 10px 14px; border-radius: 8px;
+            border: 1px solid #ddd; background: #fff; font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; transition: all 0.2s;
+        }
+        .size-btn:hover { border-color: #111; }
+        .size-btn.active { background: #111; color: #fff; border-color: #111; }
+
+        .cart-actions { display: flex; gap: 12px; margin-bottom: 22px; }
+        .btn-add-cart {
+            flex: 1; background: #111; color: #fff; border: none; border-radius: 10px;
+            padding: 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+        }
+        .btn-add-cart:hover { background: #333; transform: translateY(-2px); }
+        .btn-wishlist {
+            width: 54px; height: 54px; border-radius: 10px; border: 1px solid #ddd;
+            background: #fff; font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .btn-wishlist.active { background: #111; color: #fff; border-color: #111; }
+
+        .trust-row {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 12px; padding-top: 18px; border-top: 1px solid #eaeaea;
+        }
+        .trust-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.74rem; color: #555; }
+        .trust-item strong { display: block; color: #111; font-size: 0.78rem; }
+
+        .details-tabs-section {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 40px; margin-top: 60px; align-items: start;
+        }
+        .tabs-header {
+            display: flex; gap: 24px; border-bottom: 1px solid #eaeaea;
+            margin-bottom: 22px; padding-bottom: 12px;
+        }
+        .tab-btn {
+            background: none; border: none; font-size: 0.88rem; font-weight: 700;
+            color: #888; cursor: pointer; padding-bottom: 4px; position: relative;
+        }
+        .tab-btn.active { color: #111; }
+        .tab-btn.active::after {
+            content: ""; position: absolute; left: 0; bottom: -13px;
+            width: 100%; height: 2px; background: #111;
+        }
+        .tab-content p { font-size: 0.92rem; color: #555; line-height: 1.7; margin-bottom: 20px; }
+        .feature-bullets { list-style: none; }
+        .feature-bullets li {
+            font-size: 0.9rem; color: #333; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .feature-bullets li::before { content: "✔"; font-size: 0.8rem; color: #111; font-weight: bold; }
+
+        .closeup-image img {
+            width: 100%; height: 380px; object-fit: cover;
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .related-section { margin-top: 70px; }
+        .related-header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 24px;
+        }
+        .related-header h3 { font-size: 1.35rem; font-weight: 800; }
+        .view-all { font-size: 0.82rem; color: #111; font-weight: 600; text-decoration: none; }
+
+        .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .related-card {
+            background: #f7f7f7; border-radius: 10px; overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+        }
+        .related-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+        .related-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+        .related-info {
+            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+            background: #fff; border: 1px solid #eee; border-top: none; border-radius: 0 0 10px 10px;
+        }
+        .related-info h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+        .related-info p { font-size: 0.82rem; color: #444; font-weight: 600; }
+        .heart-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; }
+
+        footer { background: #111; color: #ccc; text-align: center; padding: 30px 20px; margin-top: 60px; }
+        footer p { margin-bottom: 8px; font-size: 0.9rem; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 12px; }
+        .social-links a { color: #ccc; text-decoration: none; }
+        .social-links a:hover { color: #fff; }
+
+        @media (max-width: 900px) {
+            .product-top { grid-template-columns: 1fr; }
+            .thumb-column { flex-direction: row; overflow-x: auto; }
+            .main-image-wrap { height: 420px; }
+            .details-tabs-section { grid-template-columns: 1fr; }
+            .related-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            nav { flex-direction: column; gap: 12px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 14px; }
+            .related-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation Header -->
+
+    <div class="announcement-bar">🚚 Free Shipping on orders over $99 &nbsp;|&nbsp; USD $</div>
+
     <header>
         <nav>
-            <h1>Street Code</h1>
+            <h1>BLANK VERSE</h1>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="features.html">Features</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="features.html">FEATURES</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
             </ul>
+            <div class="nav-icons">
+                <span>🔍</span>
+                <span>👤</span>
+                <span class="cart-badge">🛍️ <span id="cart-count">0</span></span>
+            </div>
         </nav>
     </header>
 
-    <!-- Features Hero Section -->
-    <section class="features-hero">
-        <div class="features-hero-content">
-            <h2>Our Features</h2>
-            <p>Discover what makes Street Code the ultimate choice for youth leaders</p>
-        </div>
-    </section>
-
-    <!-- Features Content Section -->
-    <section id="features-content">
-        <div class="container">
-            <h2>Why Choose Street Code</h2>
-            <p class="intro-text">Street Code is more than just fashion—it's a complete lifestyle experience designed for those who dare to stand out. Here's what sets us apart:</p>
-
-            <div class="features-full-grid">
-                <div class="feature-full-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Lightning Fast Delivery</h3>
-                    <p>We understand your time is valuable. Our streamlined process ensures your Street Code gear reaches you quickly, without compromising quality. Fast shipping means you can start making your statement today.</p>
+    <main class="product-page">
+        <div class="product-top">
+            <div class="thumb-column">
+                <div class="thumb-box active" data-img="Street code.jpeg">
+                    <img src="Street code.jpeg" alt="Thumb 1">
                 </div>
-
-                <div class="feature-full-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>Premium Design & Craftsmanship</h3>
-                    <p>Every piece is meticulously crafted with attention to detail. Our blue-black tailoring and cutting-edge designs reflect the authority and confidence you embody. Quality materials ensure your gear lasts and stays fresh.</p>
+                <div class="thumb-box" data-img="Light up the street.jpeg">
+                    <img src="Light up the street.jpeg" alt="Thumb 2">
                 </div>
-
-                <div class="feature-full-card">
-                    <div class="feature-icon">🛡️</div>
-                    <h3>Authenticity Guaranteed</h3>
-                    <p>Real recognizes real. Street Code products are 100% authentic, never compromising on quality. We stand behind every piece with full transparency and guarantee your satisfaction with every purchase.</p>
+                <div class="thumb-box" data-img="Still Alive.jpeg">
+                    <img src="Still Alive.jpeg" alt="Thumb 3">
                 </div>
-
-                <div class="feature-full-card">
-                    <div class="feature-icon">🌍</div>
-                    <h3>Global Community</h3>
-                    <p>Join thousands of youth leaders worldwide who wear the Code. Our community transcends borders, connecting like-minded individuals who are ready to make their mark on the world.</p>
+                <div class="thumb-box" data-img="Mask .jpeg">
+                    <img src="Mask .jpeg" alt="Thumb 4">
                 </div>
-
-                <div class="feature-full-card">
-                    <div class="feature-icon">💪</div>
-                    <h3>Confidence Booster</h3>
-                    <p>Wear the Code and feel the difference. Street Code gear is designed to boost your confidence and presence in any room. You'll command respect while maintaining that authentic youth energy.</p>
-                </div>
-
-                <div class="feature-full-card">
-                    <div class="feature-icon">🔥</div>
-                    <h3>Stay Ahead of Trends</h3>
-                    <p>We're constantly innovating and evolving. Street Code stays on the cutting edge of street fashion, ensuring you're always wearing what's next, not what's last season.</p>
-                </div>
+                <div class="thumb-arrow">↓</div>
             </div>
 
-            <!-- Detailed Features Section -->
-            <div class="detailed-features">
-                <h2>Feature Highlights</h2>
-
-                <div class="feature-detail">
-                    <div class="feature-detail-image">
-                        <img src="Street code.jpeg" alt="Premium Quality" class="responsive-img">
-                    </div>
-                    <div class="feature-detail-text">
-                        <h3>Unmatched Quality</h3>
-                        <p>Street Code doesn't cut corners. We source the finest materials and employ master craftsmen who understand that real style demands real quality. Every stitch, every thread, every seam is a statement of excellence.</p>
-                        <ul class="feature-list">
-                            <li>Premium fabric selection</li>
-                            <li>Hand-finished details</li>
-                            <li>Durability tested</li>
-                            <li>Eco-conscious production</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="feature-detail reverse">
-                    <div class="feature-detail-image">
-                        <img src="Light up the street.jpeg" alt="Style & Innovation" class="responsive-img">
-                    </div>
-                    <div class="feature-detail-text">
-                        <h3>Style That Speaks</h3>
-                        <p>Your appearance is your voice. Street Code creates designs that command attention and respect. From the streets to the boardroom, our collections are versatile, bold, and unapologetically authentic.</p>
-                        <ul class="feature-list">
-                            <li>Signature blue-black aesthetic</li>
-                            <li>Modern & timeless designs</li>
-                            <li>Customization options</li>
-                            <li>Limited edition drops</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="feature-detail">
-                    <div class="feature-detail-image">
-                        <img src="Still Alive.jpeg" alt="Community" class="responsive-img">
-                    </div>
-                    <div class="feature-detail-text">
-                        <h3>The Community Movement</h3>
-                        <p>Street Code is about belonging to something bigger than yourself. Our community of leaders, dreamers, and achievers supports each other, inspires one another, and collectively makes waves.</p>
-                        <ul class="feature-list">
-                            <li>Exclusive member events</li>
-                            <li>Community forums</li>
-                            <li>Collaborations with artists</li>
-                            <li>Social impact initiatives</li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="main-image-wrap">
+                <img id="main-product-img" src="Street code.jpeg" alt="Blank Verse Signature Piece">
+                <button class="zoom-btn" type="button">🔍</button>
             </div>
 
-            <!-- Customer Impressions Section -->
-            <div class="impressions-section">
-                <h2>What Our Community Says</h2>
-                <div class="impressions-grid">
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Street Code changed how I see myself. The quality is insane and the confidence boost is real. I feel like I'm walking into every room with authority."</p>
-                        <h4>- Marcus J.</h4>
-                        <span class="location">New York, USA</span>
-                    </div>
+            <div class="product-info">
+                <span class="badge-new">New Arrival</span>
+                <h2>Essential Street Code<br>Collection</h2>
 
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Finally found a brand that gets it. The blue-black tailoring is fire, and knowing I'm part of a real community makes it even better. Worth every penny."</p>
-                        <h4>- Sarah T.</h4>
-                        <span class="location">London, UK</span>
-                    </div>
+                <div class="rating-row">
+                    <span class="stars">★★★★★</span>
+                    <span>4.8 (128 reviews)</span>
+                </div>
 
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"The energy is unmatched. Street Code isn't just clothing—it's a movement. I wear it to business meetings and to the streets, and it works everywhere."</p>
-                        <h4>- David K.</h4>
-                        <span class="location">Toronto, Canada</span>
-                    </div>
+                <div class="price-row">
+                    <span class="price-current">$59.99</span>
+                    <span class="price-old">$89.99</span>
+                    <span class="discount-pill">33% OFF</span>
+                </div>
 
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Respect to the whole team. The craftsmanship is top tier, and the customer service made my experience smooth. This is what authentic brand connection looks like."</p>
-                        <h4>- Aisha M.</h4>
-                        <span class="location">Lagos, Nigeria</span>
-                    </div>
+                <p class="product-desc">
+                    Premium heavy-weight streetwear piece with an oversized fit for ultimate comfort and modern authority. Designed for the youth who lead.
+                </p>
 
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Street Code gets me. Every piece fits perfectly, the quality speaks for itself, and I love supporting a brand that actually understands youth culture."</p>
-                        <h4>- James R.</h4>
-                        <span class="location">Los Angeles, USA</span>
-                    </div>
+                <div class="option-label">Color: Charcoal Gray</div>
+                <div class="color-swatches">
+                    <div class="swatch charcoal active" data-color="Charcoal Gray"></div>
+                    <div class="swatch grey" data-color="Storm Grey"></div>
+                    <div class="swatch beige" data-color="Sand Beige"></div>
+                    <div class="swatch black" data-color="Pitch Black"></div>
+                </div>
 
-                    <div class="impression-card">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Wearing Street Code means something. It says I have standards, I have taste, I have authority. The community aspect is my favorite part though."</p>
-                        <h4>- Elena P.</h4>
-                        <span class="location">Madrid, Spain</span>
-                    </div>
+                <div class="size-header">
+                    <div class="option-label" style="margin-bottom:0;">Size: <span id="selected-size">M</span></div>
+                    <span class="size-guide">📏 Size Guide</span>
+                </div>
+                <div class="size-buttons">
+                    <button class="size-btn" data-size="S">S</button>
+                    <button class="size-btn active" data-size="M">M</button>
+                    <button class="size-btn" data-size="L">L</button>
+                    <button class="size-btn" data-size="XL">XL</button>
+                    <button class="size-btn" data-size="XXL">XXL</button>
+                </div>
+
+                <div class="cart-actions">
+                    <button class="btn-add-cart" id="add-cart-btn">🛍️ Add to Cart</button>
+                    <button class="btn-wishlist" id="wishlist-btn">♡</button>
+                </div>
+
+                <div class="trust-row">
+                    <div class="trust-item"><span>🚚</span><div><strong>Free Shipping</strong>On orders over $99</div></div>
+                    <div class="trust-item"><span>↩️</span><div><strong>Easy Returns</strong>30-day return policy</div></div>
+                    <div class="trust-item"><span>🔒</span><div><strong>Secure Payment</strong>100% secure checkout</div></div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h3>Ready to Experience Street Code?</h3>
-            <p>Join the movement and start commanding respect</p>
-            <a href="index.html#contact" class="btn">Shop Now</a>
+        <div class="details-tabs-section">
+            <div>
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="details">Details</button>
+                    <button class="tab-btn" data-tab="materials">Materials</button>
+                    <button class="tab-btn" data-tab="fit">Size &amp; Fit</button>
+                    <button class="tab-btn" data-tab="shipping">Shipping &amp; Returns</button>
+                </div>
+                <div class="tab-content">
+                    <p id="tab-text">Crafted from high-quality heavyweight cotton, this piece delivers unmatched comfort and durability. The oversized fit and minimal design make it a versatile staple for any wardrobe.</p>
+                    <ul class="feature-bullets">
+                        <li>Oversized fit</li>
+                        <li>Soft &amp; heavyweight fabric</li>
+                        <li>Adjustable drawstring hood</li>
+                        <li>Ribbed cuffs and hem</li>
+                        <li>Unisex style</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="closeup-image">
+                <img src="Light up the street.jpeg" alt="Blank Verse Close-up Detail">
+            </div>
         </div>
-    </section>
 
-    <!-- Footer -->
+        <section class="related-section">
+            <div class="related-header">
+                <h3>You May Also Like</h3>
+                <a href="index.html#deals" class="view-all">View All &rarr;</a>
+            </div>
+            <div class="related-grid">
+                <div class="related-card">
+                    <img src="Street code.jpeg" alt="Minimal Street Code">
+                    <div class="related-info">
+                        <div><h4>Minimal Street Code</h4><p>$54.99</p></div>
+                        <button class="heart-btn">♡</button>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <img src="Light up the street.jpeg" alt="Classic Light Up">
+                    <div class="related-info">
+                        <div><h4>Classic Light Up</h4><p>$49.99</p></div>
+                        <button class="heart-btn">♡</button>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <img src="caleb 1.jpeg" alt="Zip Up Essential">
+                    <div class="related-info">
+                        <div><h4>Zip Up Essential</h4><p>$64.99</p></div>
+                        <button class="heart-btn">♡</button>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <img src="caleb 2.jpeg" alt="Essential Mask">
+                    <div class="related-info">
+                        <div><h4>Essential Mask</h4><p>$59.99</p></div>
+                        <button class="heart-btn">♡</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2026 Street Code. All rights reserved.</p>
-        <p>Wear the Code. Lead the Way.</p>
+        <p>&copy; 2026 Blank Verse. All rights reserved.</p>
+        <p>Wear the Verse. Lead the Way.</p>
         <div class="social-links">
             <a href="#">Instagram</a>
             <a href="#">Twitter</a>
             <a href="#">Facebook</a>
         </div>
     </footer>
+
+    <script>
+        const mainImg = document.getElementById('main-product-img');
+        const thumbs = document.querySelectorAll('.thumb-box');
+        thumbs.forEach(t => {
+            t.addEventListener('click', () => {
+                thumbs.forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+                mainImg.src = t.dataset.img;
+            });
+        });
+
+        const swatches = document.querySelectorAll('.swatch');
+        swatches.forEach(s => {
+            s.addEventListener('click', () => {
+                swatches.forEach(x => x.classList.remove('active'));
+                s.classList.add('active');
+            });
+        });
+
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        const sizeDisplay = document.getElementById('selected-size');
+        sizeBtns.forEach(b => {
+            b.addEventListener('click', () => {
+                sizeBtns.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                sizeDisplay.textContent = b.dataset.size;
+            });
+        });
+
+        let count = 0;
+        const countEl = document.getElementById('cart-count');
+        document.getElementById('add-cart-btn').addEventListener('click', () => {
+            count++;
+            countEl.textContent = count;
+            alert('Added to cart!');
+        });
+
+        const wishBtn = document.getElementById('wishlist-btn');
+        wishBtn.addEventListener('click', () => {
+            wishBtn.classList.toggle('active');
+            wishBtn.textContent = wishBtn.classList.contains('active') ? '♥' : '♡';
+        });
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabText = document.getElementById('tab-text');
+        const tabTexts = {
+            details: 'Crafted from high-quality heavyweight cotton, this piece delivers unmatched comfort and durability. The oversized fit and minimal design make it a versatile staple for any wardrobe.',
+            materials: '100% combed heavyweight cotton (380gsm), pre-shrunk and enzyme-washed for a soft feel. Built to last through everyday wear.',
+            fit: 'Oversized, relaxed unisex fit. We recommend taking your normal size for a bold silhouette, or sizing down for a cleaner fit.',
+            shipping: 'Fast worldwide shipping. Orders over $99 ship free. Easy 30-day returns in original condition for a full refund or exchange.'
+        };
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tabText.textContent = tabTexts[btn.dataset.tab];
+            });
+        });
+    </script>
 </body>
 </html>
